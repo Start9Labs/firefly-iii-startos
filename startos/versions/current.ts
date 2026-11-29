@@ -1,48 +1,58 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '6.7.12:0',
+  version: '6.7.14:0',
   releaseNotes: {
-    en_US: `Updated Firefly III to 6.7.12.
+    en_US: `Updated Firefly III to 6.7.14 and the Data Importer to 2.3.7.
 
-- New: a dashboard Sankey chart, a rule action that changes a transaction's date, inline editing of account names, and groupable accounts and categories
-- Fix: a failed update of a multi-part transaction no longer deletes the whole transaction
-- Fix: recurring transactions can be created again, and many other fixes
-- Security: closes several issues, including admin preferences that could be submitted before the two-factor check
+- Fix: renaming a financial administration no longer fails
+- Fix: the "left to spend" widget counts budgets in every currency
+- Fix: querying a tag with no current transactions through the API no longer returns every past transaction
+- Data Importer: many fixes for Enable Banking, SimpleFIN, Akahu and CAMT imports, including Enable Banking withdrawals imported as deposits
+- Data Importer: changes to how imported data is handled can create duplicates of transactions imported before; review your next import
+- Security: the Data Importer fixes unescaped data and URL parsing issues
 
-[Full release notes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.12)`,
-    es_ES: `Firefly III actualizado a 6.7.12.
+[Full release notes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.14)`,
+    es_ES: `Firefly III actualizado a 6.7.14 y el Data Importer a 2.3.7.
 
-- Nuevo: un gráfico Sankey en el panel, una acción de regla que cambia la fecha de una transacción, edición en línea de los nombres de cuenta, y cuentas y categorías agrupables
-- Corrección: una actualización fallida de una transacción de varias partes ya no elimina la transacción completa
-- Corrección: vuelve a ser posible crear transacciones recurrentes, y muchas otras correcciones
-- Seguridad: corrige varios problemas, entre ellos preferencias de administración que podían enviarse antes de la verificación en dos pasos
+- Corrección: cambiar el nombre de una administración financiera ya no falla
+- Corrección: el widget "disponible para gastar" tiene en cuenta los presupuestos en todas las monedas
+- Corrección: consultar por la API una etiqueta sin transacciones actuales ya no devuelve todas las transacciones pasadas
+- Data Importer: muchas correcciones para importaciones de Enable Banking, SimpleFIN, Akahu y CAMT, entre ellas retiros de Enable Banking importados como depósitos
+- Data Importer: los cambios en el tratamiento de los datos importados pueden duplicar transacciones importadas anteriormente; revise su próxima importación
+- Seguridad: el Data Importer corrige datos sin escapar y problemas de análisis de URL
 
-[Notas completas de la versión](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.12)`,
-    de_DE: `Firefly III auf 6.7.12 aktualisiert.
+[Notas completas de la versión](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.14)`,
+    de_DE: `Firefly III auf 6.7.14 und den Data Importer auf 2.3.7 aktualisiert.
 
-- Neu: ein Sankey-Diagramm im Dashboard, eine Regelaktion, die das Datum einer Buchung ändert, Inline-Bearbeitung von Kontonamen sowie gruppierbare Konten und Kategorien
-- Behoben: Eine fehlgeschlagene Aktualisierung einer mehrteiligen Buchung löscht nicht mehr die gesamte Buchung
-- Behoben: Wiederkehrende Buchungen lassen sich wieder anlegen, dazu viele weitere Korrekturen
-- Sicherheit: behebt mehrere Probleme, darunter Admin-Einstellungen, die vor der Zwei-Faktor-Prüfung gespeichert werden konnten
+- Behoben: Das Umbenennen einer Finanzverwaltung schlägt nicht mehr fehl
+- Behoben: Das Widget „Verbleibend zum Ausgeben" berücksichtigt Budgets in allen Währungen
+- Behoben: Eine API-Abfrage eines Tags ohne aktuelle Buchungen liefert nicht mehr alle vergangenen Buchungen
+- Data Importer: viele Korrekturen für Importe aus Enable Banking, SimpleFIN, Akahu und CAMT, darunter Enable-Banking-Abbuchungen, die als Einzahlungen importiert wurden
+- Data Importer: Änderungen an der Verarbeitung importierter Daten können zuvor importierte Buchungen doppelt anlegen; prüfen Sie Ihren nächsten Import
+- Sicherheit: Der Data Importer behebt nicht maskierte Daten und Probleme beim Parsen von URLs
 
-[Vollständige Versionshinweise](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.12)`,
-    pl_PL: `Zaktualizowano Firefly III do wersji 6.7.12.
+[Vollständige Versionshinweise](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.14)`,
+    pl_PL: `Zaktualizowano Firefly III do wersji 6.7.14 i Data Importer do wersji 2.3.7.
 
-- Nowość: wykres Sankeya na pulpicie, akcja reguły zmieniająca datę transakcji, edycja nazw kont w miejscu oraz grupowanie kont i kategorii
-- Poprawka: nieudana aktualizacja transakcji wieloczęściowej nie usuwa już całej transakcji
-- Poprawka: ponownie można tworzyć transakcje cykliczne, oraz wiele innych poprawek
-- Bezpieczeństwo: usuwa kilka problemów, w tym możliwość zapisania preferencji administratora przed weryfikacją dwuetapową
+- Poprawka: zmiana nazwy administracji finansowej już nie kończy się błędem
+- Poprawka: widżet „pozostało do wydania" uwzględnia budżety we wszystkich walutach
+- Poprawka: zapytanie API o tag bez bieżących transakcji nie zwraca już wszystkich przeszłych transakcji
+- Data Importer: wiele poprawek importu z Enable Banking, SimpleFIN, Akahu i CAMT, w tym wypłat z Enable Banking importowanych jako wpłaty
+- Data Importer: zmiany w przetwarzaniu importowanych danych mogą zduplikować wcześniej zaimportowane transakcje; sprawdź swój następny import
+- Bezpieczeństwo: Data Importer poprawia nieescapowane dane i problemy z parsowaniem adresów URL
 
-[Pełne informacje o wydaniu](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.12)`,
-    fr_FR: `Mise à jour de Firefly III vers 6.7.12.
+[Pełne informacje o wydaniu](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.14)`,
+    fr_FR: `Firefly III mis à jour en 6.7.14 et le Data Importer en 2.3.7.
 
-- Nouveau : un diagramme de Sankey sur le tableau de bord, une action de règle qui modifie la date d'une transaction, la modification directe des noms de compte, et des comptes et catégories regroupables
-- Correctif : l'échec de la mise à jour d'une transaction en plusieurs parties ne supprime plus toute la transaction
-- Correctif : les transactions récurrentes peuvent de nouveau être créées, et de nombreux autres correctifs
-- Sécurité : corrige plusieurs problèmes, dont des préférences d'administration qui pouvaient être enregistrées avant la vérification en deux étapes
+- Correctif : renommer une administration financière n'échoue plus
+- Correctif : le widget « reste à dépenser » prend en compte les budgets dans toutes les devises
+- Correctif : interroger par l'API une étiquette sans transaction actuelle ne renvoie plus toutes les transactions passées
+- Data Importer : de nombreux correctifs pour les imports Enable Banking, SimpleFIN, Akahu et CAMT, dont des retraits Enable Banking importés comme dépôts
+- Data Importer : des changements dans le traitement des données importées peuvent dupliquer des transactions importées auparavant ; vérifiez votre prochain import
+- Sécurité : le Data Importer corrige des données non échappées et des problèmes d'analyse d'URL
 
-[Notes de version complètes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.12)`,
+[Notes de version complètes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.14)`,
   },
   migrations: {
     up: async ({ effects }) => {},
