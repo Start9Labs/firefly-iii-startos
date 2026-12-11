@@ -10,6 +10,10 @@ export const importerPort = 8081
 // namespace, so the importer's has to move.
 export const importerFpmPort = 9001
 
+// Outlasts /health under a running import; a failed `firefly` check stops the
+// importer mid-job.
+export const webCheckTimeout = 20_000
+
 export const appPath = '/var/www/html'
 export const storagePath = `${appPath}/storage`
 export const sqlitePath = `${storagePath}/database/database.sqlite`
