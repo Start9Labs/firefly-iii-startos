@@ -46,6 +46,10 @@ export default {
     41: 'Debe ser el archivo PEM entero, empezando por su línea BEGIN PRIVATE KEY.',
     42: 'Introduce tanto el ID de la aplicación como la clave privada, o deja ambos campos vacíos para eliminarlos.',
     43: 'El token que usa el importador de datos deja de funcionar, y Firefly III y el importador se reinician para usar el nuevo.',
+    44: 'Zona horaria',
+    45: 'Firefly III y el importador de datos usan esta zona para las fechas y para decidir cuándo empieza un nuevo día en las tareas programadas.',
+    46: 'Establecer zona horaria',
+    47: 'Elige la zona horaria en la que funciona Firefly III. Se aplica a todas las cuentas; Firefly III y el importador de datos se reinician para usarla.',
   },
   de_DE: {
     0: 'Firefly III wird gestartet!',
@@ -92,6 +96,10 @@ export default {
     41: 'Muss die ganze PEM-Datei sein, beginnend mit ihrer BEGIN-PRIVATE-KEY-Zeile.',
     42: 'Geben Sie sowohl die Anwendungs-ID als auch den privaten Schlüssel ein, oder lassen Sie beide Felder leer, um sie zu entfernen.',
     43: 'Das Token, das der Datenimporter verwendet, funktioniert nicht mehr, und Firefly III und der Datenimporter starten neu, um das neue zu verwenden.',
+    44: 'Zeitzone',
+    45: 'Firefly III und der Data Importer verwenden diese Zone für Datumsangaben und dafür, wann geplante Aufgaben einen neuen Tag beginnen.',
+    46: 'Zeitzone festlegen',
+    47: 'Wähle die Zeitzone, in der Firefly III läuft. Sie gilt für alle Konten; Firefly III und der Data Importer starten neu, um sie zu übernehmen.',
   },
   pl_PL: {
     0: 'Uruchamianie Firefly III!',
@@ -138,6 +146,10 @@ export default {
     41: 'Musi to być cały plik PEM, zaczynający się od wiersza BEGIN PRIVATE KEY.',
     42: 'Podaj zarówno identyfikator aplikacji, jak i klucz prywatny, albo pozostaw oba pola puste, aby je usunąć.',
     43: 'Token używany przez importer danych przestaje działać, a Firefly III i importer danych uruchamiają się ponownie, aby użyć nowego.',
+    44: 'Strefa czasowa',
+    45: 'Firefly III i importer danych używają tej strefy do dat oraz do ustalania, kiedy zadania zaplanowane zaczynają nowy dzień.',
+    46: 'Ustaw strefę czasową',
+    47: 'Wybierz strefę czasową, w której działa Firefly III. Dotyczy wszystkich kont; Firefly III i importer danych uruchamiają się ponownie, aby jej użyć.',
   },
   fr_FR: {
     0: 'Démarrage de Firefly III !',
@@ -184,5 +196,9 @@ export default {
     41: 'Doit être le fichier PEM entier, commençant par sa ligne BEGIN PRIVATE KEY.',
     42: "Saisissez à la fois l'identifiant de l'application et la clé privée, ou laissez les deux champs vides pour les supprimer.",
     43: "Le jeton qu'utilise l'importateur de données cesse de fonctionner, et Firefly III et l'importateur redémarrent pour utiliser le nouveau.",
+    44: 'Fuseau horaire',
+    45: "Firefly III et l'importateur de données utilisent ce fuseau pour les dates et pour déterminer quand les tâches planifiées passent à un nouveau jour.",
+    46: 'Définir le fuseau horaire',
+    47: "Choisissez le fuseau horaire dans lequel fonctionne Firefly III. Il s'applique à tous les comptes ; Firefly III et l'importateur de données redémarrent pour l'utiliser.",
   },
 } satisfies Record<string, LangDict>

@@ -37,6 +37,12 @@ const dict = {
   'Set Primary URL': 24,
   'Choose which of your addresses Firefly III treats as its own. It appears in emails and in links the Data Importer sends you back to.': 25,
 
+  // actions/setTimeZone.ts
+  'Time Zone': 44,
+  'Firefly III and the Data Importer use this zone for dates and for when scheduled tasks count a new day.': 45,
+  'Set Time Zone': 46,
+  'Choose the time zone Firefly III runs in. It applies to every account; Firefly III and the Data Importer restart to use it.': 47,
+
   // actions/reissueImporterToken.ts
   'Reissue Data Importer Token': 26,
   'Give the Data Importer a fresh access token and revoke the one it was using. Run this if the Data Importer stops being able to reach Firefly III.': 27,

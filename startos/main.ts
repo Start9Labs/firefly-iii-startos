@@ -45,8 +45,15 @@ export const main = sdk.setupMain(async ({ effects }) => {
   if (!store?.appKey || !store.cronToken) {
     throw new Error('store.json is missing generated secrets')
   }
-  const { appKey, cronToken, adminEmail, importerToken, smtp, enableBanking } =
-    store
+  const {
+    appKey,
+    cronToken,
+    timeZone,
+    adminEmail,
+    importerToken,
+    smtp,
+    enableBanking,
+  } = store
   const appUrl = (await primaryUrl.bestUsable(effects).const()) ?? ''
 
   let smtpCredentials: T.SmtpValue | null = null
@@ -114,7 +121,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       subcontainer: fireflySub,
       exec: {
         command: ['php', helperPath, 'disable-update-check'],
-        env: fireflyBaseEnv(appKey),
+        env: fireflyBaseEnv(appKey, timeZone),
       },
       requires: ['firefly-chown'],
     })
@@ -124,7 +131,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         command: sdk.useEntrypoint(),
         runAsInit: true,
         env: {
-          ...fireflyBaseEnv(appKey),
+          ...fireflyBaseEnv(appKey, timeZone),
           APP_URL: appUrl,
           SITE_OWNER: adminEmail ?? '',
           STATIC_CRON_TOKEN: cronToken,
@@ -170,7 +177,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
           ENABLE_BANKING_APP_ID: enableBanking?.appId ?? '',
           ENABLE_BANKING_PRIVATE_KEY: enableBanking?.privateKey ?? '',
           TRUSTED_PROXIES: '**',
-          TZ: 'UTC',
+          TZ: timeZone,
         },
       },
       ready: {
