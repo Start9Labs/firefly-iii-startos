@@ -25,6 +25,8 @@ export const importerInterfaceId = 'importer'
 
 export const appUser = 'www-data'
 
+export const defaultTimeZone = 'UTC'
+
 // The replay key `createOwnTask` derives, needed to clear a task the watcher
 // no longer raises.
 export const taskId = (action: { id: string }) => `${manifest.id}:${action.id}`
@@ -78,13 +80,16 @@ export function loginCredentialsResult(email: string, password: string) {
 }
 
 // Every `artisan` invocation needs these, the image's own entrypoint included.
-export function fireflyBaseEnv(appKey: string): Record<string, string> {
+export function fireflyBaseEnv(
+  appKey: string,
+  timeZone: string,
+): Record<string, string> {
   return {
     APP_ENV: 'production',
     APP_KEY: appKey,
     DB_CONNECTION: 'sqlite',
     TRUSTED_PROXIES: '**',
-    TZ: 'UTC',
+    TZ: timeZone,
   }
 }
 

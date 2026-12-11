@@ -34,11 +34,11 @@ Firefly III is a double-entry personal finance manager: accounts, budgets, bills
 
 Both upstream images are used unmodified, on `x86_64` and `aarch64`. Each bundles nginx, php-fpm and an s6-overlay supervisor, so both daemons run the image entrypoint as PID 1 (`runAsInit`).
 
-| Subcontainer  | Image             | What it runs                                                        |
-| ------------- | ----------------- | -------------------------------------------------------------------- |
-| `firefly-sub` | Firefly III core  | nginx + php-fpm serving the application                             |
-| `importer-sub`| Data Importer     | nginx + php-fpm serving the importer                                |
-| `cron-sub`    | Firefly III core  | a `curl` loop against Firefly III's own cron endpoint, no volume    |
+| Subcontainer   | Image            | What it runs                                                     |
+| -------------- | ---------------- | ---------------------------------------------------------------- |
+| `firefly-sub`  | Firefly III core | nginx + php-fpm serving the application                          |
+| `importer-sub` | Data Importer    | nginx + php-fpm serving the importer                             |
+| `cron-sub`     | Firefly III core | a `curl` loop against Firefly III's own cron endpoint, no volume |
 
 Both images bind port 8080 and php-fpm 9000, and StartOS subcontainers share one network namespace, so the `importer-prepare` oneshot moves the importer's nginx to 8081 (via `NGINX_HTTP_PORT`) and rewrites its php-fpm pool and nginx template to 9001 before the daemon starts. It asserts both rewrites landed and fails the chain if either did not, because a silent miss would put two php-fpm instances on the same port.
 
@@ -50,11 +50,11 @@ A `firefly-chown` oneshot gives `www-data` ownership of the main volume, which S
 
 Three volumes, none shared between the two applications.
 
-| Volume     | Mounted at                  | Holds                                                                                     |
-| ---------- | --------------------------- | ------------------------------------------------------------------------------------------ |
+| Volume     | Mounted at                         | Holds                                                                                 |
+| ---------- | ---------------------------------- | ------------------------------------------------------------------------------------- |
 | `main`     | `/var/www/html/storage` (core)     | the SQLite database, attachments, exports, the Passport OAuth keypair, sessions, logs |
-| `importer` | `/var/www/html/storage` (importer) | the importer's sessions, cache, logs and in-flight wizard state                      |
-| `startos`  | not mounted into any container     | `store.json`                                                                         |
+| `importer` | `/var/www/html/storage` (importer) | the importer's sessions, cache, logs and in-flight wizard state                       |
+| `startos`  | not mounted into any container     | `store.json`                                                                          |
 
 The database is embedded SQLite at `main`'s `database/database.sqlite`, created by the image's own entrypoint. There is no database server.
 
@@ -64,15 +64,16 @@ The database is embedded SQLite at `main`'s `database/database.sqlite`, created 
 
 `store.json`, on the `startos` volume, is the only file this package owns. Firefly III itself is configured entirely through environment variables — it reads no `.env` file in this image — so there is no upstream configuration file on disk to model or to hand-edit.
 
-| Key                | Seeded                       | Rewritten by                                       |
-| ------------------ | ---------------------------- | -------------------------------------------------- |
-| `appKey`           | generated at install         | never                                              |
-| `cronToken`        | generated at install         | never                                              |
-| `primaryUrl`       | a `.local` address at install| `set-primary-url`                                  |
-| `adminEmail`       | unset                        | `create-admin`                                     |
-| `importerToken`    | issued by `create-admin`     | `reissue-importer-token`                           |
-| `smtp`             | `disabled` at install        | `manage-smtp`                                      |
-| `enableBanking`    | unset                        | `manage-enable-banking`                            |
+| Key             | Seeded                        | Rewritten by             |
+| --------------- | ----------------------------- | ------------------------ |
+| `appKey`        | generated at install          | never                    |
+| `cronToken`     | generated at install          | never                    |
+| `primaryUrl`    | a `.local` address at install | `set-primary-url`        |
+| `timeZone`      | `UTC`                         | `set-time-zone`          |
+| `adminEmail`    | unset                         | `create-admin`           |
+| `importerToken` | issued by `create-admin`      | `reissue-importer-token` |
+| `smtp`          | `disabled` at install         | `manage-smtp`            |
+| `enableBanking` | unset                         | `manage-enable-banking`  |
 
 **`appKey` is data-bearing.** Firefly III encrypts attachments, user preferences and application configuration with it. It is generated once at install and never rotated; a lost or changed value makes existing attachments and preferences unreadable, not merely logs everyone out.
 
@@ -90,10 +91,10 @@ None.
 
 Two web interfaces, on separate hosts so their addresses can be enabled independently.
 
-| Interface  | Host id     | Type | Internal port | Serves                                                              |
-| ---------- | ----------- | ---- | ------------- | --------------------------------------------------------------------- |
-| `ui`       | `ui`        | `ui` | 8080          | Firefly III itself                                                    |
-| `importer` | `importer`  | `ui` | 8081          | the Data Importer                                                     |
+| Interface  | Host id    | Type | Internal port | Serves             |
+| ---------- | ---------- | ---- | ------------- | ------------------ |
+| `ui`       | `ui`       | `ui` | 8080          | Firefly III itself |
+| `importer` | `importer` | `ui` | 8081          | the Data Importer  |
 
 Both bind as `protocol: 'http'`, which has StartOS add `X-Forwarded-Proto` and `X-Forwarded-For`. Both applications are given `TRUSTED_PROXIES=**` so they honour those headers; without that pairing every asset URL Firefly III generates comes out `http://` and the browser blocks it as mixed content.
 
@@ -111,7 +112,7 @@ Nothing is left for the user to wire up between the two components: the Data Imp
 
 ## Actions
 
-Six actions. `create-admin` is `visibility: 'hidden'` — it exists to satisfy the install task and is not somewhere a user should be sent; the other five are user-facing.
+Seven actions. `create-admin` is `visibility: 'hidden'` — it exists to satisfy the install task and is not somewhere a user should be sent; the other six are user-facing.
 
 Creation and rotation are separate because their inputs are: creation must accept an email address that does not exist yet, so it takes free text, while rotation picks from the accounts that do exist and so takes a dropdown. One action could not offer both.
 
@@ -120,6 +121,8 @@ Creation and rotation are separate because their inputs are: creation must accep
 **`reset-admin-password`** — run when a password is lost. The account is chosen from a dropdown of the Firefly III accounts that actually exist, defaulting to the one the package created; building that list starts a temporary container, so the form takes a few seconds to open. Seconds to run, writes only to Firefly III's user table, and does not restart the service or touch the Data Importer's token.
 
 **`set-primary-url`** — run when the address people actually use changes, or when the task below appears. Writes `primaryUrl` to `store.json`, which restarts both daemons to re-apply `APP_URL` and `VANITY_URL`, and makes Open UI on the `ui` interface open that address. Idempotent. The choices come from the `ui` interface's non-local addresses, with the `.local` one preselected, so a host with no addresses yet renders an empty dropdown. A stored URL whose port has changed is followed to the same host on its new port.
+
+**`set-time-zone`** — run to move Firefly III off UTC. Writes `timeZone` to `store.json`, which restarts Firefly III and the importer with it as `TZ`; the package's own `artisan` invocations use it too. The choices are the IANA zones the StartOS runtime knows, plus `UTC`. Firefly III has no per-user time zone — its `app.timezone` comes only from `TZ` — so one zone serves every account. It decides dates shown and defaulted in the UI and the day boundary the cron endpoint uses for recurring transactions, auto-budgets and bill reminders. Idempotent.
 
 **`reissue-importer-token`** — run when the Data Importer stops being able to reach Firefly III, which in practice means its token was revoked from Firefly III's own OAuth page. It asks for confirmation first. Mints a replacement through the application's token factory, revokes every prior token issued under the same name, and writes it to `store.json`, which restarts Firefly III and the importer. Seconds; each run replaces the last. It needs an account to exist and says so plainly when one does not.
 
@@ -158,7 +161,7 @@ A restored instance is immediately usable — credentials, `appKey` and the OAut
 1. **The database is SQLite and cannot be changed.** Firefly III does not support migrating between database engines, and its own export is not complete enough to substitute. A user who later wants PostgreSQL or MySQL is rebuilding, not migrating.
 2. **The Data Importer's session encryption key is a constant compiled into the upstream image**, identical in every deployment worldwide, and the image offers no way to override it. This package keeps credentials out of that session entirely — the access token reaches the importer as an environment variable — so the exposure is limited to whatever an import in progress puts there.
 3. **Third-party bank connections need accounts elsewhere.** The Data Importer's GoCardless, SaltEdge and SimpleFIN integrations require credentials from those providers, which this package does not supply or configure.
-4. **The containers run on UTC.** Firefly III's per-user time-zone preference is the place to set a local zone; there is no package-level setting.
+4. **One time zone for every account.** Firefly III has no per-user time-zone preference; its zone comes only from `TZ`, which `set-time-zone` sets for the whole instance. It starts on UTC.
 5. **Firefly III's own version-update check is set to off on every start**, since StartOS delivers updates; enabling it in Settings lasts until the next restart. Settings → "Check for updates" still runs a manual check against upstream's release feed, which knows nothing about what StartOS ships. The external exchange-rate download stays off as it is upstream and remains an administrator setting inside the application.
 
 ---
@@ -208,6 +211,7 @@ actions:
   - create-admin
   - reset-admin-password
   - set-primary-url
+  - set-time-zone
   - reissue-importer-token
   - manage-smtp
   - manage-enable-banking

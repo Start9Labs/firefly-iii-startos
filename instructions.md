@@ -22,7 +22,7 @@ Recurring transactions, automatic budgets, bill reminders and exchange-rate upda
 
 ### Web interface
 
-The full Firefly III application. Set your language, currency and time zone under **Options → Preferences** — the server itself runs on UTC, and each user chooses their own.
+The full Firefly III application. Set your language and currency under **Options → Preferences**. Firefly III has no per-user time zone: it runs on UTC until you choose a zone with the **Set Time Zone** action, and that zone applies to every account.
 
 ### Data importer
 
@@ -34,6 +34,7 @@ For a CSV file, it walks you through mapping columns to Firefly III fields and o
 
 - **Reset Admin Password** — pick an account and get a new password for it, shown once. Run it if you have lost your password.
 - **Set Primary URL** — chooses which of your addresses Firefly III treats as its own. It appears in the emails Firefly III sends and in the links the Data Importer uses to send you back. Set it to the address you actually use; a `.local` address is chosen for you at install. Open UI opens Firefly III at this address.
+- **Set Time Zone** — the zone Firefly III and the Data Importer use for dates, for what counts as "today" when you add a transaction, and for when recurring transactions and bill reminders roll over to a new day. Starts on UTC. Changing it restarts Firefly III and the Data Importer.
 - **Reissue Data Importer Token** — run this only if the Data Importer starts saying it cannot reach Firefly III, which happens if you revoke its access under **Options → Profile → OAuth**. It hands the importer a new key and retires the old one, restarting Firefly III and the Data Importer; it asks you to confirm first.
 - **Configure Enable Banking** — paste the application ID and private key from your Enable Banking control panel, and the Data Importer can pull transactions straight from your banks. Enter them here rather than on the importer's own authentication page.
 - **Configure SMTP** — needed for bill and subscription reminders and for the "forgot password" link. Without it, Firefly III writes those emails to its log instead of sending them.

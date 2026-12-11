@@ -1,7 +1,14 @@
 import { T } from '@start9labs/start-sdk'
 import { readFile, writeFile } from 'node:fs/promises'
+import { storeJson } from './fileModels/store.json'
 import { sdk } from './sdk'
-import { appUser, fireflyBaseEnv, fireflyMounts, storagePath } from './utils'
+import {
+  appUser,
+  defaultTimeZone,
+  fireflyBaseEnv,
+  fireflyMounts,
+  storagePath,
+} from './utils'
 
 export const helperPath = '/tmp/firefly-helper.php'
 const outPath = '/tmp/firefly-out'
@@ -84,8 +91,9 @@ export async function withFireflyCli<T>(
   name: string,
   fn: (cli: FireflyCli) => Promise<T>,
 ): Promise<T> {
+  const timeZone = await storeJson.read((s) => s.timeZone).once()
   const env = {
-    ...fireflyBaseEnv(appKey),
+    ...fireflyBaseEnv(appKey, timeZone ?? defaultTimeZone),
     SITE_OWNER: email,
     // An unreachable SMTP server would hang these commands.
     MAIL_MAILER: 'log',
