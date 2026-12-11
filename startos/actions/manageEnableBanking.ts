@@ -1,6 +1,7 @@
 import { storeJson } from '../fileModels/store.json'
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
+import { optionalTextPrefill } from '../utils'
 
 const { InputSpec, Value } = sdk
 
@@ -52,7 +53,9 @@ export const manageEnableBanking = sdk.Action.withInput(
 
   // optionally pre-fill the input form
   async ({ effects }) => ({
-    appId: (await storeJson.read((s) => s.enableBanking?.appId).once()) ?? null,
+    appId: optionalTextPrefill(
+      await storeJson.read((s) => s.enableBanking?.appId).once(),
+    ),
     privateKey: null,
   }),
 
