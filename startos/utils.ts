@@ -33,6 +33,11 @@ export function getPassword(): string {
   return utils.getDefaultString({ charset: 'a-z,A-Z,0-9', len: 24 })
 }
 
+// Optional action text fields reject empty strings.
+export function optionalTextPrefill(value: string | null | undefined) {
+  return value || null
+}
+
 export function loginCredentialsResult(email: string, password: string) {
   return {
     version: '1' as const,
@@ -80,14 +85,14 @@ export function fireflyBaseEnv(appKey: string): Record<string, string> {
 }
 
 export const fireflyMounts = sdk.Mounts.of().mountVolume({
-  volumeId: 'main',
+  volume: sdk.volumes.main,
   subpath: null,
   mountpoint: storagePath,
   readonly: false,
 })
 
 export const importerMounts = sdk.Mounts.of().mountVolume({
-  volumeId: 'importer',
+  volume: sdk.volumes.importer,
   subpath: null,
   mountpoint: storagePath,
   readonly: false,

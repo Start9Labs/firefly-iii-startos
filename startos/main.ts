@@ -132,11 +132,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
       },
       ready: {
         display: i18n('Web Interface'),
-        fn: () =>
+        fn: (signal) =>
           sdk.healthCheck.checkWebUrl(
             effects,
             `http://127.0.0.1:${fireflyPort}/health`,
             {
+              signal,
               successMessage: i18n('Firefly III is ready'),
               errorMessage: i18n('Firefly III is starting'),
             },
@@ -172,11 +173,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
       },
       ready: {
         display: i18n('Data Importer'),
-        fn: () =>
+        fn: (signal) =>
           sdk.healthCheck.checkWebUrl(
             effects,
             `http://127.0.0.1:${importerPort}/`,
             {
+              signal,
               successMessage: i18n('The Data Importer is ready'),
               errorMessage: i18n('The Data Importer is starting'),
             },

@@ -2,6 +2,7 @@ import { smtpPrefill } from '@start9labs/start-sdk'
 import { storeJson } from '../fileModels/store.json'
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
+import { optionalTextPrefill } from '../utils'
 
 const { InputSpec } = sdk
 
@@ -29,10 +30,18 @@ export const manageSmtp = sdk.Action.withInput(
   inputSpec,
 
   // optionally pre-fill the input form
-  async ({ effects }) => ({
-    smtp: smtpPrefill(await storeJson.read((s) => s.smtp).once()),
-  }),
+  async () => {
+    const smtp = await storeJson.read((s) => s.smtp).once()
+    if (smtp?.selection === 'system') {
+      smtp.value.customFrom = optionalTextPrefill(smtp.value.customFrom)
+    } else if (smtp?.selection === 'custom') {
+      const credentials = smtp.value.provider.value
+      credentials.password = optionalTextPrefill(credentials.password)
+    }
+    return { smtp: smtpPrefill(smtp) }
+  },
 
   // the execution function
-  async ({ effects, input }) => storeJson.merge(effects, { smtp: input.smtp }),
+  async ({ effects, input }) =>
+    storeJson.update(effects, (s) => s && { ...s, smtp: input.smtp }),
 )
