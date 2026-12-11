@@ -139,7 +139,7 @@ Two tasks, both `critical`, both raised from init.
 
 Three daemon readiness checks; the package declares no standalone health checks.
 
-**Web Interface** fetches Firefly III's own `/health` endpoint. It stays not-ready through schema creation and migration, which on a fresh volume or a large upgrade is the slow part — minutes, not seconds. Persistent failure with the daemon alive usually means the entrypoint's migration step aborted; the service log carries the PHP stack trace.
+**Web Interface** fetches Firefly III's own `/health` endpoint. It stays not-ready through schema creation and migration, which on a fresh volume or a large upgrade is the slow part — minutes, not seconds. Persistent failure with the daemon alive usually means the entrypoint's migration step aborted; the service log carries the PHP stack trace. The importer and cron daemons stop the moment this check fails, so both web checks allow 20 seconds per request: `/health` counts users in SQLite, and during an import it queues behind the importer's API calls for php-fpm workers and the database write lock.
 
 **Data Importer** fetches the importer's root, which redirects to its token page. It waits on Firefly III, so a failure here while Firefly III is also not ready is a consequence, not a separate fault. Failing alone points at the `importer-prepare` oneshot — check the log for its `grep` assertions on the php-fpm and nginx port rewrites.
 

@@ -13,6 +13,7 @@ import {
   importerMounts,
   importerPort,
   storagePath,
+  webCheckTimeout,
 } from './utils'
 
 // The importer image ships the core image's finalize-image.sh, which creates the
@@ -138,6 +139,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
             `http://127.0.0.1:${fireflyPort}/health`,
             {
               signal,
+              timeout: webCheckTimeout,
               successMessage: i18n('Firefly III is ready'),
               errorMessage: i18n('Firefly III is starting'),
             },
@@ -179,6 +181,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
             `http://127.0.0.1:${importerPort}/`,
             {
               signal,
+              timeout: webCheckTimeout,
               successMessage: i18n('The Data Importer is ready'),
               errorMessage: i18n('The Data Importer is starting'),
             },
