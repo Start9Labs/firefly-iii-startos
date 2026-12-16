@@ -1,48 +1,43 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '6.7.19:0',
+  version: '6.7.20:0',
   releaseNotes: {
-    en_US: `Updated Firefly III to 6.7.19.
+    en_US: `Updated Firefly III to 6.7.20.
 
-- Fix: pages that could fail to display load again
-- Fix: dashboard charts no longer stay empty or keep spinning
-- Fix: the primary-currency amount is no longer cleared when a transaction's foreign currency is the primary currency
-- Fix: saving an edit returns to the page you came from on more pages
+- Fix: date selection works again
+- Fix: input suggestions no longer appear in the wrong place on iPhone
+- Fix: the clone and edit buttons no longer trigger the action twice
 
-[Full release notes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.19)`,
-    es_ES: `Firefly III actualizado a 6.7.19.
+[Full release notes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.20)`,
+    es_ES: `Firefly III actualizado a 6.7.20.
 
-- Corrección: las páginas que podían no mostrarse vuelven a cargar
-- Corrección: los gráficos del panel ya no se quedan vacíos ni cargando indefinidamente
-- Corrección: el importe en la moneda principal ya no se borra cuando la moneda extranjera de una transacción es la moneda principal
-- Corrección: al guardar una edición se vuelve a la página de origen en más páginas
+- Corrección: la selección de fechas vuelve a funcionar
+- Corrección: las sugerencias de los campos ya no aparecen fuera de lugar en iPhone
+- Corrección: los botones de clonar y editar ya no ejecutan la acción dos veces
 
-[Notas de la versión completas](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.19)`,
-    de_DE: `Firefly III auf 6.7.19 aktualisiert.
+[Notas de la versión completas](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.20)`,
+    de_DE: `Firefly III auf 6.7.20 aktualisiert.
 
-- Behoben: Seiten, die nicht angezeigt werden konnten, laden wieder
-- Behoben: Diagramme im Dashboard bleiben nicht mehr leer oder laden endlos
-- Behoben: Der Betrag in der Hauptwährung wird nicht mehr gelöscht, wenn die Fremdwährung einer Transaktion die Hauptwährung ist
-- Behoben: Nach dem Speichern einer Bearbeitung kehren mehr Seiten zur Ausgangsseite zurück
+- Behoben: Die Datumsauswahl funktioniert wieder
+- Behoben: Eingabevorschläge erscheinen auf dem iPhone nicht mehr an falscher Stelle
+- Behoben: Die Schaltflächen zum Klonen und Bearbeiten lösen die Aktion nicht mehr doppelt aus
 
-[Vollständige Versionshinweise](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.19)`,
-    pl_PL: `Zaktualizowano Firefly III do wersji 6.7.19.
+[Vollständige Versionshinweise](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.20)`,
+    pl_PL: `Zaktualizowano Firefly III do wersji 6.7.20.
 
-- Poprawka: strony, które mogły się nie wyświetlać, znów się ładują
-- Poprawka: wykresy na pulpicie nie pozostają już puste ani nie ładują się bez końca
-- Poprawka: kwota w walucie głównej nie jest już czyszczona, gdy walutą obcą transakcji jest waluta główna
-- Poprawka: zapisanie edycji wraca do strony źródłowej na większej liczbie stron
+- Poprawka: wybór daty znów działa
+- Poprawka: podpowiedzi pól nie pojawiają się już w niewłaściwym miejscu na iPhonie
+- Poprawka: przyciski klonowania i edycji nie wykonują już akcji dwukrotnie
 
-[Pełne informacje o wydaniu](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.19)`,
-    fr_FR: `Firefly III mis à jour vers la version 6.7.19.
+[Pełne informacje o wydaniu](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.20)`,
+    fr_FR: `Firefly III mis à jour vers la version 6.7.20.
 
-- Correctif : les pages qui pouvaient ne pas s’afficher se chargent de nouveau
-- Correctif : les graphiques du tableau de bord ne restent plus vides ni en chargement permanent
-- Correctif : le montant en devise principale n’est plus effacé lorsque la devise étrangère d’une transaction est la devise principale
-- Correctif : l’enregistrement d’une modification ramène à la page d’origine sur davantage de pages
+- Correctif : la sélection de date fonctionne de nouveau
+- Correctif : les suggestions de saisie n’apparaissent plus au mauvais endroit sur iPhone
+- Correctif : les boutons de clonage et de modification ne déclenchent plus l’action deux fois
 
-[Notes de version complètes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.19)`,
+[Notes de version complètes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.20)`,
   },
   migrations: {
     up: async ({ effects }) => {},
