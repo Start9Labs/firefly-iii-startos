@@ -14,7 +14,7 @@ export const manifest = setupManifest({
   volumes: ['main', 'importer', 'startos'],
   images: {
     firefly: {
-      source: { dockerTag: 'fireflyiii/core:version-6.7.20' },
+      source: { dockerTag: 'fireflyiii/core:version-6.7.21' },
       arch: ['x86_64', 'aarch64'],
     },
     'data-importer': {
