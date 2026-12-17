@@ -1,43 +1,58 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '6.7.20:0',
+  version: '6.7.21:0',
   releaseNotes: {
-    en_US: `Updated Firefly III to 6.7.20.
+    en_US: `Updated Firefly III to 6.7.21.
 
-- Fix: date selection works again
-- Fix: input suggestions no longer appear in the wrong place on iPhone
-- Fix: the clone and edit buttons no longer trigger the action twice
+- New: charts on the dashboard can be hidden
+- Fix: the reset-form checkbox clears the form after saving a withdrawal
+- Fix: "return here to create another one" no longer turns the next transaction into a split
+- Fix: cloning a transaction from search results works
+- Fix: the subscriptions total no longer counts the full amount of yearly subscriptions
+- Security: preference names with accented characters are now filtered
 
-[Full release notes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.20)`,
-    es_ES: `Firefly III actualizado a 6.7.20.
+[Full release notes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.21)`,
+    es_ES: `Firefly III actualizado a 6.7.21.
 
-- Corrección: la selección de fechas vuelve a funcionar
-- Corrección: las sugerencias de los campos ya no aparecen fuera de lugar en iPhone
-- Corrección: los botones de clonar y editar ya no ejecutan la acción dos veces
+- Novedad: los gráficos del panel se pueden ocultar
+- Corrección: la casilla para restablecer el formulario lo vacía tras guardar un retiro
+- Corrección: «volver aquí para crear otra» ya no convierte la siguiente transacción en una división
+- Corrección: clonar una transacción desde los resultados de búsqueda funciona
+- Corrección: el total de suscripciones ya no suma el importe completo de las suscripciones anuales
+- Seguridad: ahora se filtran los nombres de preferencias con caracteres acentuados
 
-[Notas de la versión completas](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.20)`,
-    de_DE: `Firefly III auf 6.7.20 aktualisiert.
+[Notas de la versión completas](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.21)`,
+    de_DE: `Firefly III auf 6.7.21 aktualisiert.
 
-- Behoben: Die Datumsauswahl funktioniert wieder
-- Behoben: Eingabevorschläge erscheinen auf dem iPhone nicht mehr an falscher Stelle
-- Behoben: Die Schaltflächen zum Klonen und Bearbeiten lösen die Aktion nicht mehr doppelt aus
+- Neu: Diagramme im Dashboard lassen sich ausblenden
+- Behoben: Das Kontrollkästchen zum Zurücksetzen leert das Formular nach dem Speichern einer Ausgabe
+- Behoben: „Hierher zurückkehren, um eine weitere zu erstellen“ macht die nächste Buchung nicht mehr zur Splitbuchung
+- Behoben: Das Klonen einer Buchung aus den Suchergebnissen funktioniert
+- Behoben: Die Summe der Abonnements zählt jährliche Abonnements nicht mehr mit dem vollen Betrag
+- Sicherheit: Einstellungsnamen mit Akzentzeichen werden jetzt gefiltert
 
-[Vollständige Versionshinweise](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.20)`,
-    pl_PL: `Zaktualizowano Firefly III do wersji 6.7.20.
+[Vollständige Versionshinweise](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.21)`,
+    pl_PL: `Zaktualizowano Firefly III do wersji 6.7.21.
 
-- Poprawka: wybór daty znów działa
-- Poprawka: podpowiedzi pól nie pojawiają się już w niewłaściwym miejscu na iPhonie
-- Poprawka: przyciski klonowania i edycji nie wykonują już akcji dwukrotnie
+- Nowość: wykresy na pulpicie można ukryć
+- Poprawka: pole resetowania formularza czyści go po zapisaniu wypłaty
+- Poprawka: „wróć tutaj, aby utworzyć kolejną” nie zamienia już następnej transakcji w podzieloną
+- Poprawka: klonowanie transakcji z wyników wyszukiwania działa
+- Poprawka: suma subskrypcji nie wlicza już pełnej kwoty subskrypcji rocznych
+- Bezpieczeństwo: nazwy ustawień ze znakami diakrytycznymi są teraz filtrowane
 
-[Pełne informacje o wydaniu](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.20)`,
-    fr_FR: `Firefly III mis à jour vers la version 6.7.20.
+[Pełne informacje o wydaniu](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.21)`,
+    fr_FR: `Firefly III mis à jour vers la version 6.7.21.
 
-- Correctif : la sélection de date fonctionne de nouveau
-- Correctif : les suggestions de saisie n’apparaissent plus au mauvais endroit sur iPhone
-- Correctif : les boutons de clonage et de modification ne déclenchent plus l’action deux fois
+- Nouveau : les graphiques du tableau de bord peuvent être masqués
+- Correctif : la case de réinitialisation vide le formulaire après l’enregistrement d’un retrait
+- Correctif : « revenir ici pour en créer une autre » ne transforme plus la transaction suivante en transaction scindée
+- Correctif : le clonage d’une transaction depuis les résultats de recherche fonctionne
+- Correctif : le total des abonnements ne compte plus le montant complet des abonnements annuels
+- Sécurité : les noms de préférences contenant des caractères accentués sont désormais filtrés
 
-[Notes de version complètes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.20)`,
+[Notes de version complètes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.21)`,
   },
   migrations: {
     up: async ({ effects }) => {},
