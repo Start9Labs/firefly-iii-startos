@@ -1,63 +1,68 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '6.7.22:0',
+  version: '6.7.23:0',
   releaseNotes: {
-    en_US: `Updated Firefly III to 6.7.22.
+    en_US: `Updated Firefly III to 6.7.23.
 
-- New: creating something from a group's "create new" button fills in the group name
-- Fix: the expected subscriptions total no longer grows each time a column is sorted
-- Fix: transaction links are cleared when the form resets after saving
-- Fix: uncategorized income is no longer counted twice in the default financial report
-- Fix: rules that change the amount of a reconciled transaction now clear its reconciled status
-- Fix: date filters appear in the search conditions summary
-- Security: fixes for cross-site scripting in search results and audit logs, and for input filtering in the rule engine and preferences
+- Fix: the subscriptions total shows the amount still expected rather than a count of subscriptions
+- Fix: filters and sorting stay applied correctly after reloading a page
+- Fix: filtering for transactions without attachments works
+- Fix: Clone and Edit returns to the original transaction instead of the home page
+- Fix: rules set to run when a transaction is created no longer fire when transactions are edited in bulk
+- Fix: monthly summaries update when a transaction moves to another month
+- Fix: missing translations in transaction, subscription and email change screens
+- Security: device authorization grants are disabled
 
-[Full release notes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.22)`,
-    es_ES: `Firefly III actualizado a 6.7.22.
+[Full release notes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.23)`,
+    es_ES: `Firefly III actualizado a 6.7.23.
 
-- Novedad: al crear algo desde el botón «crear nuevo» de un grupo, se rellena el nombre del grupo
-- Corrección: el total previsto de suscripciones ya no aumenta cada vez que se ordena una columna
-- Corrección: los vínculos de transacciones se borran cuando el formulario se restablece tras guardar
-- Corrección: los ingresos sin categoría ya no se cuentan dos veces en el informe financiero predeterminado
-- Corrección: las reglas que cambian el importe de una transacción conciliada ahora quitan su estado de conciliada
-- Corrección: los filtros de fecha aparecen en el resumen de condiciones de búsqueda
-- Seguridad: correcciones de cross-site scripting en los resultados de búsqueda y los registros de auditoría, y del filtrado de entradas en el motor de reglas y las preferencias
+- Corrección: el total de suscripciones muestra el importe aún previsto en lugar del número de suscripciones
+- Corrección: los filtros y la ordenación se aplican correctamente tras recargar una página
+- Corrección: el filtro de transacciones sin adjuntos funciona
+- Corrección: Clonar y editar vuelve a la transacción original en lugar de a la página de inicio
+- Corrección: las reglas configuradas para ejecutarse al crear una transacción ya no se activan al editar transacciones en bloque
+- Corrección: los resúmenes mensuales se actualizan cuando una transacción pasa a otro mes
+- Corrección: traducciones que faltaban en las pantallas de transacciones, suscripciones y cambio de correo
+- Seguridad: las concesiones de autorización de dispositivos están desactivadas
 
-[Notas de la versión completas](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.22)`,
-    de_DE: `Firefly III auf 6.7.22 aktualisiert.
+[Notas de la versión completas](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.23)`,
+    de_DE: `Firefly III auf 6.7.23 aktualisiert.
 
-- Neu: Beim Erstellen über die Schaltfläche „Neu erstellen“ einer Gruppe wird der Gruppenname vorausgefüllt
-- Behoben: Die erwartete Summe der Abonnements wächst nicht mehr bei jedem Sortieren einer Spalte
-- Behoben: Buchungsverknüpfungen werden geleert, wenn das Formular nach dem Speichern zurückgesetzt wird
-- Behoben: Einnahmen ohne Kategorie werden im Standard-Finanzbericht nicht mehr doppelt gezählt
-- Behoben: Regeln, die den Betrag einer abgeglichenen Buchung ändern, heben jetzt deren Abgleichstatus auf
-- Behoben: Datumsfilter erscheinen in der Zusammenfassung der Suchbedingungen
-- Sicherheit: Korrekturen gegen Cross-Site-Scripting in Suchergebnissen und Prüfprotokollen sowie an der Eingabefilterung in der Regel-Engine und den Einstellungen
+- Behoben: Die Summe der Abonnements zeigt den noch erwarteten Betrag statt der Anzahl der Abonnements
+- Behoben: Filter und Sortierung werden nach dem Neuladen einer Seite korrekt angewendet
+- Behoben: Das Filtern nach Buchungen ohne Anhänge funktioniert
+- Behoben: „Klonen und bearbeiten“ kehrt zur ursprünglichen Buchung statt zur Startseite zurück
+- Behoben: Regeln, die beim Erstellen einer Buchung ausgelöst werden sollen, werden beim Massenbearbeiten nicht mehr ausgelöst
+- Behoben: Monatsübersichten werden aktualisiert, wenn eine Buchung in einen anderen Monat verschoben wird
+- Behoben: fehlende Übersetzungen in den Ansichten für Buchungen, Abonnements und E-Mail-Änderung
+- Sicherheit: Geräteautorisierungen (Device Grants) sind deaktiviert
 
-[Vollständige Versionshinweise](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.22)`,
-    pl_PL: `Zaktualizowano Firefly III do wersji 6.7.22.
+[Vollständige Versionshinweise](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.23)`,
+    pl_PL: `Zaktualizowano Firefly III do wersji 6.7.23.
 
-- Nowość: tworzenie elementu przyciskiem „utwórz nowy” grupy uzupełnia nazwę grupy
-- Poprawka: przewidywana suma subskrypcji nie rośnie już przy każdym sortowaniu kolumny
-- Poprawka: powiązania transakcji są czyszczone, gdy formularz resetuje się po zapisaniu
-- Poprawka: przychody bez kategorii nie są już liczone podwójnie w domyślnym raporcie finansowym
-- Poprawka: reguły zmieniające kwotę uzgodnionej transakcji usuwają teraz jej status uzgodnienia
-- Poprawka: filtry dat pojawiają się w podsumowaniu warunków wyszukiwania
-- Bezpieczeństwo: poprawki cross-site scripting w wynikach wyszukiwania i dziennikach audytu oraz filtrowania danych w silniku reguł i ustawieniach
+- Poprawka: suma subskrypcji pokazuje kwotę wciąż oczekiwaną zamiast liczby subskrypcji
+- Poprawka: filtry i sortowanie są poprawnie stosowane po odświeżeniu strony
+- Poprawka: filtrowanie transakcji bez załączników działa
+- Poprawka: „Klonuj i edytuj” wraca do oryginalnej transakcji zamiast na stronę główną
+- Poprawka: reguły uruchamiane przy tworzeniu transakcji nie uruchamiają się już podczas zbiorczej edycji
+- Poprawka: podsumowania miesięczne aktualizują się po przeniesieniu transakcji do innego miesiąca
+- Poprawka: brakujące tłumaczenia na ekranach transakcji, subskrypcji i zmiany adresu e-mail
+- Bezpieczeństwo: autoryzacja urządzeń (device grants) jest wyłączona
 
-[Pełne informacje o wydaniu](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.22)`,
-    fr_FR: `Firefly III mis à jour vers la version 6.7.22.
+[Pełne informacje o wydaniu](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.23)`,
+    fr_FR: `Firefly III mis à jour vers la version 6.7.23.
 
-- Nouveau : créer un élément depuis le bouton « créer » d’un groupe préremplit le nom du groupe
-- Correctif : le total prévu des abonnements n’augmente plus à chaque tri d’une colonne
-- Correctif : les liens de transaction sont effacés lorsque le formulaire se réinitialise après l’enregistrement
-- Correctif : les revenus sans catégorie ne sont plus comptés deux fois dans le rapport financier par défaut
-- Correctif : les règles qui modifient le montant d’une transaction rapprochée retirent désormais son statut rapproché
-- Correctif : les filtres de date apparaissent dans le résumé des conditions de recherche
-- Sécurité : corrections de failles cross-site scripting dans les résultats de recherche et les journaux d’audit, et du filtrage des saisies dans le moteur de règles et les préférences
+- Correctif : le total des abonnements affiche le montant encore attendu au lieu du nombre d’abonnements
+- Correctif : les filtres et le tri s’appliquent correctement après le rechargement d’une page
+- Correctif : le filtre des transactions sans pièce jointe fonctionne
+- Correctif : « Cloner et modifier » revient à la transaction d’origine au lieu de la page d’accueil
+- Correctif : les règles prévues à la création d’une transaction ne se déclenchent plus lors d’une modification groupée
+- Correctif : les résumés mensuels se mettent à jour quand une transaction change de mois
+- Correctif : traductions manquantes dans les écrans de transactions, d’abonnements et de changement d’adresse e-mail
+- Sécurité : les autorisations d’appareil (device grants) sont désactivées
 
-[Notes de version complètes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.22)`,
+[Notes de version complètes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.23)`,
   },
   migrations: {
     up: async ({ effects }) => {},
